@@ -1,7 +1,4 @@
-﻿using System.Data;
-using Microsoft.Extensions.Configuration;
-using TechService.Data;
-using TechService.Models;
+﻿using TechService.Data;
 
 namespace TechService;
 
@@ -12,6 +9,8 @@ internal class Program
         TechServiceDbContext context = new TechServiceDbContext();
 
         //DatabaseSeeder.SeedDatabase(context);
+        //DatabaseSeeder.SeedEmails(context);
+        //DatabaseSeeder.UpdateRequiredPhoneNumbers(context);
         
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("Tech Service");
@@ -23,7 +22,7 @@ internal class Program
         var customers = context.Customers
             .Select(c => new
             {
-                c.Name,
+                c.FullName,
                 c.Phone,
                 Devices = c.Devices.Select(d => new
                 {
@@ -36,7 +35,7 @@ internal class Program
 
         foreach (var customer in customers)
         {
-            Console.WriteLine($"\tCustomer: {customer.Name}");
+            Console.WriteLine($"\tCustomer: {customer.FullName}");
             Console.WriteLine($"\tPhone: {customer.Phone ?? "None"}");
 
             foreach (var device in customer.Devices)
@@ -53,7 +52,7 @@ internal class Program
             .Where(ro => !ro.IsCompleted)
             .Select(ro => new
             {
-                CustomerName = ro.Device.Customer.Name,
+                CustomerName = ro.Device.Customer.FullName,
                 ro.Device.Brand,
                 ro.Device.Model,
                 ro.ReportedProblem,

@@ -11,17 +11,17 @@ public static class DatabaseSeeder
         {
             new Customer
             {
-                Name = "Иван Петров",
+                FullName = "Иван Петров",
                 Phone = "0898898898",
             },
             new Customer
             {
-                Name = "Мария Георгиева",
+                FullName = "Мария Георгиева",
                 Phone = null,
             },
             new Customer
             {
-                Name = "Николай Димитров",
+                FullName = "Николай Димитров",
                 Phone = null,
             },
         };
@@ -73,6 +73,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Прегрява и се изключва при натоварване.",
                 CreatedOn = new DateTime(2026, 11, 2),
                 IsCompleted = true,
+                Status = RepairOrderStatus.Completed,
             },
             new RepairOrder
             {
@@ -80,6 +81,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Вентилаторът издава силен шум.",
                 CreatedOn = new DateTime(2026, 11, 20),
                 IsCompleted = false,
+                Status = RepairOrderStatus.Received,
             },
             new RepairOrder
             {
@@ -87,6 +89,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Операционната система не стартира.",
                 CreatedOn = new DateTime(2026, 11, 5),
                 IsCompleted = true,
+                Status = RepairOrderStatus.Completed,
             },
             new RepairOrder
             {
@@ -94,6 +97,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Появява се син екран при работа.",
                 CreatedOn = new DateTime(2026, 11, 23),
                 IsCompleted = false,
+                Status = RepairOrderStatus.Received,
             },
             new RepairOrder
             {
@@ -101,6 +105,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Батерията не се зарежда.",
                 CreatedOn = new DateTime(2026, 11, 25),
                 IsCompleted = false,
+                Status = RepairOrderStatus.Received,
             },
             new RepairOrder
             {
@@ -108,6 +113,7 @@ public static class DatabaseSeeder
                 ReportedProblem = "Устройството работи много бавно.",
                 CreatedOn = new DateTime(2026, 11, 10),
                 IsCompleted = true,
+                Status = RepairOrderStatus.Completed,
             },
         };
 
@@ -186,10 +192,42 @@ public static class DatabaseSeeder
                 Price = 40.00m,
             },
         };
-        
+
         dbContext.Devices.AddRange(devices);
         dbContext.RepairTasks.AddRange(repairTasks);
         dbContext.RepairOrders.AddRange(repairOrders);
+
+        dbContext.SaveChanges();
+    }
+
+    public static void SeedEmails(TechServiceDbContext dbContext)
+    {
+        var customers = dbContext.Customers.ToList();
+
+        foreach (var customer in customers)
+        {
+            if (customer.FullName == "Иван Петров")
+                customer.Email = "ivan.petrov@example.com";
+
+            if (customer.FullName == "Мария Георгиева")
+                customer.Email = "maria.georgieva@example.com";
+        }
+
+        dbContext.SaveChanges();
+    }
+    
+    public static void UpdateRequiredPhoneNumbers(TechServiceDbContext dbContext)
+    {
+        var customers = dbContext.Customers.ToList();
+
+        foreach (var customer in customers)
+        {
+            if (customer.FullName == "Мария Георгиева")
+                customer.Phone = "0888123456";
+
+            if (customer.FullName == "Николай Димитров")
+                customer.Phone = "0877654321";
+        }
 
         dbContext.SaveChanges();
     }

@@ -16,7 +16,10 @@ public class RepairOrder
     [Required]
     public DateTime CreatedOn { get; set; }
 
+    // Kept until Status is verified as populated; remove in a follow-up migration.
     public bool IsCompleted { get; set; }
+
+    public RepairOrderStatus Status { get; set; } = RepairOrderStatus.Received;
 
     public Device Device { get; set; } = null!;
 

@@ -8,10 +8,14 @@ public class Customer
 
     [Required]
     [MaxLength(100)]
-    public string Name { get; set; } = null!;
+    public string FullName { get; set; } = null!;
 
+    [Required]
     [MaxLength(20)]
-    public string? Phone { get; set; }
+    public string Phone { get; set; } = null!;
+
+    [MaxLength(100)]
+    public string? Email { get; set; }
 
     public ICollection<Device> Devices { get; set; } = new List<Device>();
 }
